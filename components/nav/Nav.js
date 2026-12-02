@@ -23,6 +23,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import Drawer from "@mui/material/Drawer";
+import ReservationDialog from "./ReservationDialog";
+
 
 const Nav = () => {
     
@@ -30,6 +32,7 @@ const Nav = () => {
     const router = useRouter()
     const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"))
     const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+    const [reservationOpen, setReservationOpen] = useState(false)
 
     const [anchorEI, setAnchorEI] = useState(null)
 
@@ -55,7 +58,12 @@ const Nav = () => {
       setAnchorEI(null)
     }
     
-    
+    const handleReservationOpen = () => {
+      setReservationOpen(true)
+    }
+    const handleReservationClose = () => {
+      setReservationOpen(false)
+    }
     
     
     const menuItem = (
@@ -269,6 +277,7 @@ const Nav = () => {
                 </IconButton>
                 <Button
                   variant="contained"
+                  onClick={handleReservationOpen}
               
                   sx={{
                     backgroundColor: "#e60000",
@@ -285,7 +294,7 @@ const Nav = () => {
                 {isSmallScreen && (
                   <Button
                     variant="contained"
-              
+                     onClick={handleReservationOpen}
                     sx={{
                       backgroundColor: "#e60000",
                       color: "white",
@@ -348,7 +357,10 @@ const Nav = () => {
           </List>
         </Box>
       </Drawer>
-        
+        <ReservationDialog 
+         open={handleReservationOpen}
+         onClose={handleReservationClose}
+        />
       </Box>
     )
 }
