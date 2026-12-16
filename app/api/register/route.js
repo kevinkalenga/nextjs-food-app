@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-//import dbConnect from "@/utils/dbConnect"
+import dbConnect from "@/utils/dbConnect"
 
-//import User from "@/model/user"
+import User from "@/model/user"
 import bcrypt from "bcrypt"
 
 export async function POST(req){
+    
+    await dbConnect();
+    
     const body = await req.json()
 
     const {name, email, password} = body
