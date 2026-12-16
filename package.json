@@ -15,6 +15,7 @@
     "@mui/material-nextjs": "^9.5.0",
     "bcrypt": "^6.0.0",
     "framer-motion": "^15.0.3",
+    "mongoose": "^9.13.6",
     "next": "^16.5.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
