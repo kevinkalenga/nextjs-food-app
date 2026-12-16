@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { useState } from "react";
+import { toast } from "react-toastify";
+import { useState,useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 import {
   Typography,
@@ -22,7 +24,7 @@ import {
   Google, 
   Facebook, 
   Apple, 
-   Visibility,
+  Visibility,
   VisibilityOff, 
 } from "@mui/icons-material";
 
@@ -58,19 +60,87 @@ const RegisterPage = () => {
   })
 
   const [error, setError] = useState("")
+  const router = useRouter();
 
-  const handleChange = () => {
+  const handleChange = (e) => {
+     const {name, value, checked} = e.target;
+     setFormData((prev) => ({
+      ...prev,
+      [name]: name === "acceptTerms" ? checked : value,
+     }))
 
+    //console.log("formData", formData)
   }
-  const handleSubmit = () => {
 
-  }
+  useEffect(() => {
+  console.log("formData updated:", formData);
+}, [formData]);
+  
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
+   const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+
+        setError("");
+
+        if (formData.password !== formData.confirmPassword) {
+          toast.error("PASSWORD  DO NOT MATCH");
+
+          setIsSubmitting(false);
+
+          return;
+        }
+
+        if (!formData.acceptTerms) {
+          toast.error("you must  accept the the  term  and    condition");
+
+          setIsSubmitting(false);
+
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:3000/api/register", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            toast.success(data?.msg || "Registration successful!");
+
+          router.push("/login");
+          } else {
+             toast.error(data?.err || data?.msg || "Registration failed.");
+          }
+        } catch (error) {
+          console.error("Registration error:", error);
+          toast.error("An error occurred while registering.");
+        } finally {
+          setIsSubmitting(false);
+        }
+    };
+
   
+  
+  
+  
+   
+  
+   const handleTogglePassword = () => {
+       setShowPassword(!showPassword);
+   }
+    const handleToggleConfirmPassword = () => {
+       setShowConfirmPassword(!showConfirmPassword);
+    }
   
   
   return (
@@ -171,12 +241,14 @@ const RegisterPage = () => {
                   onChange={handleChange}
                   required
                   type="email"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <EmailIcon color="action" />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <EmailIcon color="action" />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </motion.div>
@@ -197,19 +269,24 @@ const RegisterPage = () => {
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <LockIcon color="action" />
-                      </InputAdornment>
-                    ),
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton onClick={handleTogglePassword}>
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <LockIcon color="action" />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={handleTogglePassword}
+                            edge="end"
+                          >
                             {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </motion.div>
@@ -230,28 +307,28 @@ const RegisterPage = () => {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   required
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <LockIcon color="action" />
-                      </InputAdornment>
-                    ),
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton 
-                        onClick={handleToggleConfirmPassword}
-                        >
-                        
-                          {showConfirmPassword ? (
-                            <VisibilityOff />
-                          ) : (
-                            <Visibility />
-                          )}
-                        
-                        
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <LockIcon color="action" />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={handleToggleConfirmPassword}
+                            edge="end"
+                          >
+                            {showConfirmPassword ? (
+                              <VisibilityOff />
+                            ) : (
+                              <Visibility />
+                            )}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </motion.div>
@@ -338,7 +415,14 @@ const RegisterPage = () => {
                 </Typography>
               </Divider>
 
-              <Box display="flex" justifyContent="center" mt={2}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  mt: 2,
+                  width: "100%",
+                }}
+              >
                 <SocialButtonsContainer>
                   <GoogleButton
                     variant="contained"
