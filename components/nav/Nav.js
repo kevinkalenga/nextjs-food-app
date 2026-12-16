@@ -358,7 +358,7 @@ const Nav = () => {
         </Box>
       </Drawer>
         <ReservationDialog 
-         open={handleReservationOpen}
+         open={reservationOpen}
          onClose={handleReservationClose}
         />
       </Box>

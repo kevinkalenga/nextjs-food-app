@@ -1,0 +1,364 @@
+"use client";
+
+import React from "react";
+import { useState } from "react";
+
+import {
+  Typography,
+  Box,
+  TextField,
+  InputAdornment,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+  Button,
+  Divider,
+} from "@mui/material";
+
+import PersonIcon from "@mui/icons-material/Person";
+import EmailIcon from "@mui/icons-material/Email";
+import LockIcon from "@mui/icons-material/Lock";
+import { Google, Facebook, Apple } from "@mui/icons-material";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
+
+// Tes composants personnalisés
+import {
+  AuthContainer,
+  ImageSection,
+  Overlay,
+  ImageContent,
+  FormSection,
+  FormContainer,
+  SocialButtonsContainer,
+  GoogleButton,
+  FacebookButton,
+  AppleButton,
+  AuthFooter,
+} from "./registerStyles";
+
+
+
+const RegisterPage = () => {
+ 
+   
+  const [formData, setFormData] = useState({
+     name:"",
+     email:"",
+     password:"",
+     confirmPassword:"",
+     acceptTerms: false,
+  })
+
+  const [error, setError] = useState("")
+
+  const handleChange = () => {
+
+  }
+  
+  
+  
+  
+  return (
+    <AuthContainer>
+      {/* Animated Image Section */}
+      <ImageSection
+        as={motion.div}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <Overlay />
+        <ImageContent
+          as={motion.div}
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+        >
+          <Typography variant="h3" gutterBottom sx={{ fontWeight: 700 }}>
+            Join Us Today
+          </Typography>
+          <Typography variant="h6">
+            Create your account and start your journey with us.
+          </Typography>
+        </ImageContent>
+      </ImageSection>
+
+      {/* Form Section */}
+      <FormSection>
+        <FormContainer
+          as={motion.div}
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <Typography
+              variant="h4"
+              align="center"
+              gutterBottom
+              sx={{ fontWeight: 700 }}
+            >
+              Create Account
+            </Typography>
+          </motion.div>
+
+          <Box mt={4}>
+            <form
+            
+         
+            
+            >
+              {/* Name Field */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+              >
+                <TextField
+                  fullWidth
+                  label="Full Name"
+                  variant="outlined"
+                  margin="normal"
+                  name="name"
+               
+                  required
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <PersonIcon color="action" />
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                />
+              </motion.div>
+
+              {/* Email Field */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 }}
+              >
+                <TextField
+                  fullWidth
+                  label="Email Address"
+                  variant="outlined"
+                  margin="normal"
+                  name="email"
+             
+                  required
+                  type="email"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <EmailIcon color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </motion.div>
+
+              {/* Password Field */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.8 }}
+              >
+                <TextField
+                  fullWidth
+                  label="Password"
+                  variant="outlined"
+                  margin="normal"
+                  name="password"
+               
+                  required
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LockIcon color="action" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                       
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </motion.div>
+
+              {/* Confirm Password Field */}
+              <motion.div
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.9 }}
+              >
+                <TextField
+                  fullWidth
+                  label="Confirm Password"
+                  variant="outlined"
+                  margin="normal"
+                  name="confirmPassword"
+               
+                  required
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LockIcon color="action" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton 
+                   
+                        >
+                        
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </motion.div>
+
+              {/* Terms Checkbox */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.0 }}
+              >
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      name="acceptTerms"
+                       checked={formData.acceptTerms}
+                       onChange={handleChange}
+                      color="primary"
+                      required
+                    />
+                  }
+                  label={
+                    <Typography variant="body2">
+                      I agree to the{" "}
+                      <Link href="/terms" color="primary">
+                        Terms and Conditions
+                      </Link>
+                    </Typography>
+                  }
+                  sx={{ mt: 1 }}
+                />
+              </motion.div>
+
+               {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  <Typography color="error" align="center" mt={2}>
+                    {error}
+                  </Typography>
+                </motion.div>
+              )} 
+
+              {/* Submit Button */}
+              <motion.div
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 1.1 }}
+              >
+                <Button
+                  fullWidth
+                  variant="contained"
+                  color="primary"
+                  size="large"
+                  type="submit"
+                
+                  sx={{
+                    mt: 3,
+                    mb: 2,
+                    py: 1.5,
+                    color: "white",
+                    backgroundColor: "red",
+                    "&:hover": {
+                      backgroundColor: "darkred",
+                    },
+                  }}
+                >
+               "Creating Account..." 
+               
+               
+               
+                </Button>
+              </motion.div>
+            </form>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2 }}
+            >
+              <Divider sx={{ my: 3 }}>
+                <Typography variant="body2" color="textSecondary">
+                  OR SIGN UP WITH
+                </Typography>
+              </Divider>
+
+              <Box display="flex" justifyContent="center" mt={2}>
+                <SocialButtonsContainer>
+                  <GoogleButton
+                    variant="contained"
+                    startIcon={<Google />}
+                    fullWidth
+                  >
+                    Google
+                  </GoogleButton>
+
+                  <FacebookButton
+                    variant="contained"
+                    startIcon={<Facebook />}
+                    fullWidth
+                  >
+                    Facebook
+                  </FacebookButton>
+
+                  <AppleButton
+                    variant="contained"
+                    startIcon={<Apple />}
+                    fullWidth
+                  >
+                    Apple
+                  </AppleButton>
+                </SocialButtonsContainer>
+              </Box>
+            </motion.div>
+
+            <AuthFooter
+              as={motion.div}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.3 }}
+            >
+              <Typography variant="body2">
+                Already have an account?{" "}
+                <Link href="/login" 
+                
+                
+                color="primary">
+                  Sign in
+                </Link>
+              </Typography>
+            </AuthFooter>
+          </Box>
+        </FormContainer>
+      </FormSection>
+    </AuthContainer>
+  );
+};
+
+export default RegisterPage;

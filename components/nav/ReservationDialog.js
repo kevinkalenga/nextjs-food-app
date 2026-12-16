@@ -23,7 +23,6 @@ const ReservationDialog = ({ open, onClose }) => {
     >
       <DialogTitle
         sx={{
-          mr: 1,
           backgroundColor: "#e60000",
           color: "white",
         }}
@@ -41,7 +40,6 @@ const ReservationDialog = ({ open, onClose }) => {
           margin="dense"
           name="name"
           label="Name"
-          type="text"
           fullWidth
           variant="standard"
           required
@@ -64,8 +62,8 @@ const ReservationDialog = ({ open, onClose }) => {
           type="date"
           fullWidth
           variant="standard"
-          InputLabelProps={{
-            shrink: true,
+          slotProps={{
+            inputLabel: { shrink: true },
           }}
           required
         />
@@ -94,12 +92,11 @@ const ReservationDialog = ({ open, onClose }) => {
           variant="standard"
           required
         >
-          <MenuItem value={1}>1 Person</MenuItem>
-          <MenuItem value={2}>2 People</MenuItem>
-          <MenuItem value={3}>3 People</MenuItem>
-          <MenuItem value={4}>4 People</MenuItem>
-          <MenuItem value={5}>5 People</MenuItem>
-          <MenuItem value={6}>6 People</MenuItem>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <MenuItem key={n} value={n}>
+              {n} {n === 1 ? "Person" : "People"}
+            </MenuItem>
+          ))}
         </TextField>
       </DialogContent>
 
@@ -119,6 +116,7 @@ const ReservationDialog = ({ open, onClose }) => {
         </Button>
 
         <Button
+          type="button"
           sx={{
             mr: 1,
             backgroundColor: "#e60000",
