@@ -14,6 +14,7 @@ import {
   Box,
   Badge,
 } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
 import CompareIcon from '@mui/icons-material/Compare';
 import PersonIcon from '@mui/icons-material/Person';
 import LoginIcon from '@mui/icons-material/Login';
@@ -24,6 +25,7 @@ import { useRouter } from "next/navigation";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import Drawer from "@mui/material/Drawer";
 import ReservationDialog from "./ReservationDialog";
+import { useSession } from "next-auth/react";
 
 
 const Nav = () => {
@@ -35,7 +37,17 @@ const Nav = () => {
     const [reservationOpen, setReservationOpen] = useState(false)
 
     const [anchorEI, setAnchorEI] = useState(null)
+    const {data:session} = useSession()
 
+      const handleAuthIconClick = () => {
+        if (session && session?.user) {
+          router.push(`/dashboard/${session?.user?.role}`);
+        } else {
+          router.push("/login");
+        }
+      };
+      
+    
       const toggleMobileDrawer = (open) => (event) => {
         if (
           event.type === "keydown" &&
@@ -263,7 +275,7 @@ const Nav = () => {
                   <CompareIcon fontSize={isSmallScreen ? "small" : "medium"} />
                 </IconButton>
                 <IconButton
-                  
+                  onClick={handleAuthIconClick}
                   sx={{
                     backgroundColor: "#e60000",
                     color: "white",
@@ -272,8 +284,24 @@ const Nav = () => {
                   }}
                 >
                 
-                    <LoginIcon fontSize={isSmallScreen ? "small" : "medium"} />
+                   {session?.user ? (
+                      session.user.image ? (
+                        <Avatar
+                          src={session.user.image}
+                          alt="User profile"
+                          sx={{
+                            width: isSmallScreen ? 24 : 32,
+                            height: isSmallScreen ? 24 : 32,
+                          }}
+                        />
+                      ) : (
+                        <PersonIcon fontSize={isSmallScreen ? "small" : "medium"} />
+                      )
+                    ) : (
+                      <LoginIcon fontSize={isSmallScreen ? "small" : "medium"} />
+                  )}
               
+                
                 </IconButton>
                 <Button
                   variant="contained"

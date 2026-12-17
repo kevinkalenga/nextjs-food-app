@@ -5,6 +5,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Nav from "@/components/nav/Nav"
 import TopNav from "@/components/nav/topnav/TopNav"
+import Providers from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
+    
       <body>
+       <Providers>
         <ToastContainer 
           position="top-right"
           autoClose={3000}
@@ -39,7 +42,9 @@ export default function RootLayout({ children }) {
           <Nav />
           {children}
         </AppRouterCacheProvider>
+       </Providers>
       </body>
+    
     </html>
   );
 }
