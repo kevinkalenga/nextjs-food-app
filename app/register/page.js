@@ -81,61 +81,81 @@ const RegisterPage = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
+   
    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+      e.preventDefault();
 
-        setError("");
+      // Required fields validation
+      if (
+        !formData.name?.trim() ||
+        !formData.email?.trim() ||
+        !formData.password ||
+        !formData.confirmPassword
+      ) {
+        toast.error("All fields are required.");
+        return;
+      }
 
-        if (formData.password !== formData.confirmPassword) {
-          toast.error("PASSWORD  DO NOT MATCH");
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-          setIsSubmitting(false);
+      if (!emailRegex.test(formData.email.trim())) {
+        toast.error("Please enter a valid email address.");
+        return;
+      }
 
-          return;
-        }
+      // Password validation
+      if (formData.password.length < 8) {
+        toast.error("Password must contain at least 8 characters.");
+        return;
+      }
 
-        if (!formData.acceptTerms) {
-          toast.error("you must  accept the the  term  and    condition");
+      // Confirm password
+      if (formData.password !== formData.confirmPassword) {
+        toast.error("Passwords do not match.");
+        return;
+      }
 
-          setIsSubmitting(false);
+      // Terms and conditions
+      if (!formData.acceptTerms) {
+        toast.error("You must accept the Terms and Conditions.");
+        return;
+      }
 
-          return;
-        }
+      setIsSubmitting(true);
 
-        try {
-          const response = await fetch(`${process.env.API}/register`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(formData),
-          });
+      try {
+        const response = await fetch(`${process.env.API}/register`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
 
-          const data = await response.json();
+        const data = await response.json();
 
-          if (!response.ok) {
-            toast.success(data?.msg || "Registration successful!");
+        if (response.ok) {
+          toast.success(data?.msg || "Registration successful!");
 
           router.push("/login");
-          } else {
-             toast.error(data?.err || data?.msg || "Registration failed.");
-          }
-        } catch (error) {
-          console.error("Registration error:", error);
-          toast.error("An error occurred while registering.");
-        } finally {
-          setIsSubmitting(false);
+        } else {
+          toast.error(data?.err || data?.msg || "Registration failed.");
         }
+
+      } catch (error) {
+        console.error("Registration error:", error);
+
+        toast.error("Something went wrong. Please try again later.");
+      } finally {
+        setIsSubmitting(false);
+      }
     };
+
 
   
   
-  
-  
-   
-  
-   const handleTogglePassword = () => {
+    const handleTogglePassword = () => {
        setShowPassword(!showPassword);
    }
     const handleToggleConfirmPassword = () => {
@@ -196,7 +216,7 @@ const RegisterPage = () => {
             <form
             
              onSubmit={handleSubmit}
-            
+             noValidate
             >
               {/* Name Field */}
               <motion.div

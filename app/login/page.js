@@ -62,17 +62,104 @@ const LoginPage = () => {
 
   const [error, setError] = useState("");
   
-  const handleSubmit = () => {
-    
-  }
+  
+   
+   const handleSubmit = async (e) => {
+      e.preventDefault();
+
+      // Check required fields
+      if (!email.trim() && !password.trim()) {
+        toast.error("Email and password are required.");
+        return;
+      }
+
+      if (!email.trim()) {
+        toast.error("Email address is required.");
+        return;
+      }
+
+      if (!password.trim()) {
+        toast.error("Password is required.");
+        return;
+      }
+
+      // Check email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRegex.test(email)) {
+        toast.error("Please enter a valid email address.");
+        return;
+      }
+
+      setIsSubmitting(true);
+
+      try {
+        const result = await signIn("credentials", {
+          redirect: false,
+          email,
+          password,
+        });
+
+        if (result?.error) {
+          toast.error("Invalid email or password. Please try again.");
+          return;
+        }
+
+        toast.success("Login successful! Welcome back.");
+        router.push("/");
+
+      } catch (error) {
+        toast.error("Something went wrong. Please try again later.");
+      } finally {
+        setIsSubmitting(false);
+      }
+    };
   
   
+  
+  
+  
+  const handleTogglePassword = () => {
+    setShowPassword(!showPassword);
+  };
   
   return (
     <AuthContainer>
       {/* Animated Image Section */}
      
+    <ImageSection
+            as={motion.div}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+          >
+            <Overlay />
 
+            <ImageContent
+              as={motion.div}
+              initial={{
+                y: 50,
+                opacity: 0,
+              }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+            >
+              <Typography
+                variant="h3"
+                gutterBottom
+                sx={{
+                  fontWeight: 700,
+                }}
+              >
+                Welcome Back
+              </Typography>
+
+              <Typography variant="h6">
+                Discover amazing things and connect with people around he world
+              </Typography>
+            </ImageContent>
+      </ImageSection>
+      
       {/* Form Section */}
       <FormSection>
         <FormContainer
@@ -97,7 +184,7 @@ const LoginPage = () => {
           </motion.div>
 
           <Box mt={4}>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} noValidate>
               <motion.div
                 initial={{ x: -20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -112,12 +199,14 @@ const LoginPage = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   type="email"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <EmailIcon color="action" />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <EmailIcon color="action" />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </motion.div>
@@ -136,19 +225,24 @@ const LoginPage = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <LockIcon color="action" />
-                      </InputAdornment>
-                    ),
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton onClick={handleTogglePassword}>
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <LockIcon color="action" />
+                        </InputAdornment>
+                      ),
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            onClick={handleTogglePassword}
+                            edge="end"
+                          >
+                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 />
               </motion.div>
@@ -159,10 +253,12 @@ const LoginPage = () => {
                 transition={{ delay: 0.9 }}
               >
                 <Box
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  mt={1}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    mt: 2,
+                    width: "100%",
+                  }}
                 >
                   <FormControlLabel
                     control={
@@ -191,16 +287,7 @@ const LoginPage = () => {
                 </Box>
               </motion.div>
 
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  <Typography color="error" align="center" mt={2}>
-                    {error}
-                  </Typography>
-                </motion.div>
-              )}
+              
 
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
@@ -241,7 +328,15 @@ const LoginPage = () => {
                 </Typography>
               </Divider>
 
-              <Box display="flex" justifyContent="center" mt={2}>
+              <Box 
+                 sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  mt: 2,
+                  width: "100%",
+                }}
+                
+              >
                 <SocialButtonsContainer>
                   <GoogleButton
                     variant="contained"
