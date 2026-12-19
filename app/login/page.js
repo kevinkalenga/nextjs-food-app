@@ -45,10 +45,6 @@ import {
 } from "./loginStyles";
 
 
-
-
-
-
 const LoginPage = () => {
  
   const router = useRouter();
@@ -106,7 +102,7 @@ const LoginPage = () => {
         }
 
         toast.success("Login successful! Welcome back.");
-        router.push("/");
+        router.push("/dashboard/user");
 
       } catch (error) {
         toast.error("Something went wrong. Please try again later.");
