@@ -335,6 +335,7 @@ const LoginPage = () => {
               >
                 <SocialButtonsContainer>
                   <GoogleButton
+                   onClick={() => signIn("google" , {callbackUrl:"/"}   )}
                     variant="contained"
                     startIcon={<Google />}
                     fullWidth
