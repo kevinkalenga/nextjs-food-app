@@ -58,12 +58,73 @@ const ResetPasswordPage = () => {
   }, [searchParams]);
   
   
-  const handleSubmit = () => {
+  const handleSubmit = async(e) => {
+   
+      e.preventDefault();
 
+      setIsSubmitting(true);
+
+      setError("");
+      setSuccess("");
+
+      if (!password || !confirmPassword) {
+        setError("Please fill  in  all fields");
+        setIsSubmitting(false);
+
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setError("Password dont match");
+        setIsSubmitting(false);
+
+        return;
+      }
+
+      if (password.length < 8) {
+        setError("Password must be at least 8  chartaer");
+        setIsSubmitting(false);
+
+        return;
+      }
+
+      try {
+        const response = await fetch(`${process.env.API}/reset-password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            code,
+            newPassword: password,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          setSuccess("Password reset successfully");
+
+          setTimeout(
+            () => router.push("/login"),
+
+            2000
+          );
+        } else {
+          setError(data?.error || "Failed to  reset Pasword");
+        }
+      } catch (error) {
+        setError("An error occurred  please  try  again");
+      } finally {
+        setIsSubmitting(false);
+      }
+  
+  
   }
 
   const handleTogglePassword = () => {
-    
+     setShowPassword(!showPassword);
   }
   
   
