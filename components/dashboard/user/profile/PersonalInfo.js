@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-//import { useImageUpload } from "@/hooks/useImageUpload";
+import { useImageUpload } from "@/hooks/useImageUpload";
 //import { ImageUploader } from "@/components/imageupload/ImageUploader";
 
 import {
@@ -32,6 +32,17 @@ const ProfilePage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState("");
+
+  const {
+    imagePreview,
+    uploadError,
+    isUploading,
+    fileInputRef,
+    triggerFileInput,
+    onImageChange,
+    uploadImage,
+    setImagePreview,
+  } = useImageUpload(session?.user?.image || "");
 
   useEffect(() => {
     if (session?.user) {
