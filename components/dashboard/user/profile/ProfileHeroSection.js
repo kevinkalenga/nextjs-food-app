@@ -62,3 +62,38 @@ const ImageContent = styled('div')(({ theme }) => ({
     },
   },
 }));
+
+export const ProfileHeroSection = ({ imageUrl, name, role }) => {
+  return (
+    <ImageSection
+      as={motion.div}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8 }}
+      style={{
+        backgroundImage: `url(${imageUrl || '/images/profile-bg-default.jpg'})`,
+      }}
+    >
+      <Overlay 
+        as={motion.div}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2, duration: 1 }}
+      />
+      
+      <ImageContent
+        as={motion.div}
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.4, duration: 0.8 }}
+      >
+        <Typography variant="h3" component="h1">
+          {name || 'Your Profile'}
+        </Typography>
+        <Typography variant="h6" component="h2">
+          {role || 'Update your information'}
+        </Typography>
+      </ImageContent>
+    </ImageSection>
+  );
+};

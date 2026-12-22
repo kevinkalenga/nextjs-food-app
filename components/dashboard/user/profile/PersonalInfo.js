@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useImageUpload } from "@/hooks/useImageUpload";
-//import { ImageUploader } from "@/components/imageupload/ImageUploader";
+import { ImageUploader } from "@/components/imageUpload/ImageUploader";
 
 import {
   TextField,
@@ -51,9 +51,9 @@ const ProfilePage = () => {
         email: session.user.email || "",
         image: session.user.image || "",
       });
-    // setImagePreview(session.user.image || "");
+      setImagePreview(session.user.image || "");
     }
-  }, [session]);
+  }, [session, setImagePreview]);
   
   
   const handleChange = (e) => {
@@ -61,18 +61,74 @@ const ProfilePage = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-   const handleSubmit = () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitError("");
+    setSubmitSuccess("");
+    setIsSubmitting(true);
 
-   };
+    try {
+      let imageUrl = formData.image;
+      if (imagePreview !== formData.image) {
+        const uploadedUrl = await uploadImage();
+
+        if (uploadedUrl) {
+          imageUrl = uploadedUrl;
+        }
+      }
+
+      const updatedData = { ...formData, image: imageUrl };
+
+      console.log("updatedData", updatedData);
+
+      const response = await fetch(`${process.env.API}/user/update`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        await update({
+          ...session,
+          user: {
+            ...session.user,
+            ...updatedData,
+          },
+        });
+        setSubmitSuccess("Profile updated successfully!");
+        setFormData(updatedData);
+      } else {
+        throw new Error(data.error || "Failed to update profile");
+      }
+    } catch (err) {
+      setSubmitError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   
   
   return (
     <AuthContainer>
-     
+      <ProfileHeroSection
+        //imageUrl={session?.user?.image}
+        imageUrl="/images/res10.jpg"
+        name={session?.user?.name}
+        role={session?.user?.role || "Member"}
+      />
 
       <FormSection>
         <FormContainer>
-         
+          <ImageUploader
+            imagePreview={imagePreview}
+            uploadError={uploadError}
+            isUploading={isUploading}
+            fileInputRef={fileInputRef}
+            triggerFileInput={triggerFileInput}
+            onImageChange={onImageChange}
+          />
 
           {/* Name Field */}
           <TextField
@@ -125,7 +181,7 @@ const ProfilePage = () => {
             color="primary"
             size="large"
             type="submit"
-       
+            disabled={isSubmitting || isUploading}
             sx={{
               mt: 3,
               mb: 2,
@@ -138,22 +194,26 @@ const ProfilePage = () => {
             }}
           >
          
-              Update Profile
+            {isSubmitting ? (
+              <CircularProgress size={24} color="inherit" />
+            ) : (
+              "Update Profile"
+            )}
            
           </Button>
 
           {/* Error/Success Messages */}
        
-            <Alert severity="error" sx={{ mb: 2 }}>
-              submitError
-            </Alert>
-   
-
-
-       
-            <Alert severity="success" sx={{ mb: 2 }}>
-              submitSuccess
-            </Alert>
+            {submitError && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {submitError}
+              </Alert>
+            )}
+            {submitSuccess && (
+              <Alert severity="success" sx={{ mb: 2 }}>
+                {submitSuccess}
+              </Alert>
+            )}
          
 
 
