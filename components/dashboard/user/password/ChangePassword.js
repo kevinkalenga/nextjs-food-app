@@ -54,8 +54,83 @@ const PasswordChangeForm = () => {
       [name]: value,
     }));
   }
+
+  const handleTogglePassword = (field) => {
+    setShowPassword((prev) => ({
+      ...prev,
+      [field]: !prev[field],
+    }));
+  };
   
-  const handleSubmit = async (e) => {}
+  const handleSubmit = async (e) => {
+     e.preventDefault();
+
+    console.log("formDate", formData);
+
+    setIsSubmitting(true);
+
+    setError("");
+    setSuccess("");
+
+    if (
+      !formData.oldPassword ||
+      !formData.newPassword ||
+      !formData.confirmPassword
+    ) {
+      setError("please fill  in  all field");
+
+      setIsSubmitting(false);
+
+      return;
+    }
+
+    if (formData.newPassword.length < 8) {
+      setError("new password must be at lest 8  character");
+
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (formData.newPassword !== formData.confirmPassword) {
+      setError("new password  dont match");
+
+      setIsSubmitting(false);
+
+      return;
+    }
+
+    try {
+      const response = await fetch(`${process.env.API}/user/change-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+
+        body: JSON.stringify({
+          oldPassword: formData.oldPassword,
+          newPassword: formData.newPassword,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSuccess(  data?.message ||  "Password changed successfully");
+        setFormData({
+          oldPassword: "",
+          newPassword: "",
+          confirmPassword: "",
+        });
+      } else {
+        setError(data?.error || "Failed to changed password");
+      }
+    } catch (error) {
+      setError("an error occurred please try  again");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
  
  
  
@@ -131,7 +206,9 @@ const PasswordChangeForm = () => {
                 ),
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton>
+                    <IconButton
+                      onClick={() => handleTogglePassword("oldPassword")}
+                    >
                       {showPassword.oldPassword ? (
                         <VisibilityOff />
                       ) : (
@@ -170,7 +247,9 @@ const PasswordChangeForm = () => {
                 ),
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton>
+                    <IconButton
+                     onClick={() => handleTogglePassword("newPassword")}
+                    >
                       {showPassword.newPassword ? (
                         <VisibilityOff />
                       ) : (
