@@ -158,7 +158,7 @@ const PasswordChangeForm = () => {
       </motion.div>
 
       <Box mt={4}>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           {error && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -288,7 +288,9 @@ const PasswordChangeForm = () => {
                   ),
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton>
+                      <IconButton
+                       onClick={() => handleTogglePassword("confirmPassword")}
+                      >
                         {showPassword.confirmPassword ? (
                           <VisibilityOff />
                         ) : (
