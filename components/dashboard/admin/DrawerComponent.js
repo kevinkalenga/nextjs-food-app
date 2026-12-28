@@ -48,7 +48,7 @@ const menuItems = [
   {
     title: "Main",
     icon: <DashboardIcon />,
-    items: ["dashboard", "slider/create", "slider/list"],
+    items: ["dashboard", "slider/create", "slider/list", "profile" ,"password"],
   },
   {
     title: "Categories",
