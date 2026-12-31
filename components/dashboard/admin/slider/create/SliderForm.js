@@ -34,7 +34,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 //import { createSlider } from "@/slice/sliderSlice";
 
-//import { runAi } from "@/ai/Ai";
+import { runAi } from "@/ai/Ai";
 //import ImageUpload from "@/utility/ImageUpload";
 //import { uploadImageToCloudinary } from "@/utils/cloudinary";
 
@@ -81,60 +81,60 @@ const SliderForm = () => {
     }));
   };
 
-  // const generateAIContent = async (field) => {
-  //   setIsGenerating(true);
-  //   setLocalError("");
+  const generateAIContent = async (field) => {
+    setIsGenerating(true);
+    setLocalError("");
 
-  //   try {
-  //     let prompt = "";
-  //     if (field === "title") {
-  //       prompt = `Generate an attractive slider title about ${
-  //         formData.offer || "a special offer"
-  //       } with these requirements:
-  //     - Maximum 6-8 words
-  //     - Attention-grabbing but not clickbaity
-  //     - Include power words (Amazing, Exclusive, Limited, etc.)
-  //     - Title case formatting
-  //     - Should complement the offer "${formData.offer}"
+    try {
+      let prompt = "";
+      if (field === "title") {
+        prompt = `Generate an attractive slider title about ${
+          formData.offer || "a special offer"
+        } with these requirements:
+      - Maximum 6-8 words
+      - Attention-grabbing but not clickbaity
+      - Include power words (Amazing, Exclusive, Limited, etc.)
+      - Title case formatting
+      - Should complement the offer "${formData.offer}"
 
-  //     Return ONLY the title, no additional text.`;
-  //     } else if (field === "sub_title") {
-  //       prompt = `Create a compelling slider subtitle about ${
-  //         formData.title || "our promotion"
-  //       } with:
-  //     - Maximum 10-12 words
-  //     - Supporting message for the main title
-  //     - Include a benefit or value proposition
-  //     - Sentence case formatting
-  //     - Should work with "${formData.title}"
+      Return ONLY the title, no additional text.`;
+      } else if (field === "sub_title") {
+        prompt = `Create a compelling slider subtitle about ${
+          formData.title || "our promotion"
+        } with:
+      - Maximum 10-12 words
+      - Supporting message for the main title
+      - Include a benefit or value proposition
+      - Sentence case formatting
+      - Should work with "${formData.title}"
 
-  //     Return ONLY the subtitle.`;
-  //     } else if (field === "short_description") {
-  //       prompt = `Write a short slider description (1 sentence, 15-20 words max) about ${
-  //         formData.title || "our offer"
-  //       } that:
-  //     - Highlights key benefits
-  //     - Creates urgency if applicable
-  //     - Simple and easy to understand
-  //     - Should complement "${formData.title}" and "${formData.sub_title}"
+      Return ONLY the subtitle.`;
+      } else if (field === "short_description") {
+        prompt = `Write a short slider description (1 sentence, 15-20 words max) about ${
+          formData.title || "our offer"
+        } that:
+      - Highlights key benefits
+      - Creates urgency if applicable
+      - Simple and easy to understand
+      - Should complement "${formData.title}" and "${formData.sub_title}"
 
-  //     Return ONLY the description.`;
-  //     }
+      Return ONLY the description.`;
+      }
 
-  //     const aiResponse = await runAi(prompt);
-  //     console.log(" aiResponse ", aiResponse);
+      const aiResponse = await runAi(prompt);
+      console.log(" aiResponse ", aiResponse);
 
-  //     setFormData((prev) => ({ ...prev, [field]: aiResponse }));
-  //   } catch (error) {
-  //     alert(error);
-  //     console.error("AI generation error:", error);
-  //     setLocalError(
-  //       `Failed to generate ${field}. ${error.message || "Please try again."}`
-  //     );
-  //   } finally {
-  //     setIsGenerating(false);
-  //   }
-  // };
+      setFormData((prev) => ({ ...prev, [field]: aiResponse }));
+    } catch (error) {
+      alert(error);
+      console.error("AI generation error:", error);
+      setLocalError(
+        `Failed to generate ${field}. ${error.message || "Please try again."}`
+      );
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
   // const uploadImageToCloudinary = async (imageFile) => {
   //   const formData = new FormData();
@@ -260,15 +260,15 @@ const SliderForm = () => {
 
             <Tooltip title="Generated with  Ai">
               <IconButton
-                //onClick={() => generateAIContent("title")}
-                //disabled={isGenerating}
+                onClick={() => generateAIContent("title")}
+                disabled={isGenerating}
                 sx={aiButtonStyles}
               >
-                {/* {isGenerating ? (
+                 {isGenerating ? (
                   <CircularProgress size={24} />
                 ) : (
                   <AutoFixHigh sx={{ color: "red" }} size={54} />
-                )} */}
+                )} 
               </IconButton>
             </Tooltip>
           </Box>
@@ -288,15 +288,15 @@ const SliderForm = () => {
 
             <Tooltip title="Generated with  Ai">
               <IconButton
-                //onClick={() => generateAIContent("sub_title")}
-                //disabled={isGenerating}
+                onClick={() => generateAIContent("sub_title")}
+                disabled={isGenerating}
                 sx={aiButtonStyles}
               >
-                {/* {isGenerating ? (
+                {isGenerating ? (
                   <CircularProgress size={24} />
                 ) : (
                   <AutoFixHigh sx={{ color: "red" }} size={54} />
-                )} */}
+                )}
               </IconButton>
             </Tooltip>
           </Box>
@@ -316,15 +316,15 @@ const SliderForm = () => {
 
             <Tooltip title="Generated with  Ai">
               <IconButton
-                //onClick={() => generateAIContent("short_description")}
-                //disabled={isGenerating}
+                onClick={() => generateAIContent("short_description")}
+                disabled={isGenerating}
                 sx={aiButtonStyles}
               >
-                {/* {isGenerating ? (
+                 {isGenerating ? (
                   <CircularProgress size={24} />
                 ) : (
                   <AutoFixHigh sx={{ color: "red" }} size={54} />
-                )} */}
+                )} 
               </IconButton>
             </Tooltip>
           </Box>
@@ -360,12 +360,12 @@ const SliderForm = () => {
               fullWidth
               type="submit"
               variant="contained"
-              //disabled={isGenerating || loading}
+              disabled={isGenerating}
               size={isSmallScreen ? "medium" : "large"}
               sx={submitButtonStyles}
-              // startIcon={
-              //   loading ? <CircularProgress size={20} color="inherit" /> : null
-              // }
+              //  startIcon={
+              //    loading ? <CircularProgress size={20} color="inherit" /> : null
+              //  }
             >
              Create Slider
               {/* {loading ? "Creating..." : "Create Slider"}  */}
