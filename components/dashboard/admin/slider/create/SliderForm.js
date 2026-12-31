@@ -52,34 +52,34 @@ const SliderForm = () => {
     button_link: "",
     status: true,
   });
-  // const [imagePreview, setImagePreview] = useState("");
-  // const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [imageFile, setImageFile] = useState(null);
 
-  // const [localError, setLocalError] = useState("");
+  const [localError, setLocalError] = useState("");
 
-  // const [localSuccess, setLocalSuccess] = useState(false);
+  const [localSuccess, setLocalSuccess] = useState(false);
 
-  // const [isGenerating, setIsGenerating] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const theme = useTheme();
 
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     [name]: value,
-  //   }));
-  // };
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
-  // const handleStatusChange = (e) => {
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     status: e.target.checked,
-  //   }));
-  // };
+  const handleStatusChange = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      status: e.target.checked,
+    }));
+  };
 
   // const generateAIContent = async (field) => {
   //   setIsGenerating(true);
@@ -213,7 +213,9 @@ const SliderForm = () => {
           Add New Slider
         </Typography>
 
-        {/* {(localError || error) && (
+        {(localError 
+        //|| error
+      ) && (
           <Alert severity="error" sx={alertStyles}>
             localError || error
           </Alert>
@@ -223,7 +225,7 @@ const SliderForm = () => {
           <Alert severity="success" sx={alertStyles}>
             Slider created successfully!
           </Alert>
-        )} */}
+        )} 
 
         <form>
           {/* <ImageUpload
@@ -238,7 +240,7 @@ const SliderForm = () => {
             name="offer"
             variant="outlined"
             value={formData.offer}
-            //onChange={handleChange}
+            onChange={handleChange}
             size={isSmallScreen ? "small" : "medium"}
             sx={textFieldStyles}
           />
@@ -251,7 +253,7 @@ const SliderForm = () => {
               required
               variant="outlined"
               value={formData.title}
-              //onChange={handleChange}
+              onChange={handleChange}
               size={isSmallScreen ? "small" : "medium"}
               sx={textFieldStyles}
             />
@@ -279,7 +281,7 @@ const SliderForm = () => {
               required
               variant="outlined"
               value={formData.sub_title}
-              //onChange={handleChange}
+              onChange={handleChange}
               size={isSmallScreen ? "small" : "medium"}
               sx={textFieldStyles}
             />
@@ -305,7 +307,7 @@ const SliderForm = () => {
               label="Short Description"
               name="short_description"
               value={formData.short_description}
-              //onChange={handleChange}
+              onChange={handleChange}
               multiline
               rows={3}
               variant="outlined"
@@ -332,7 +334,7 @@ const SliderForm = () => {
             label="Button Link*"
             name="button_link"
             value={formData.button_link}
-            //onChange={handleChange}
+            onChange={handleChange}
             required
             variant="outlined"
             size={isSmallScreen ? "small" : "medium"}
@@ -345,7 +347,7 @@ const SliderForm = () => {
               <Switch
                 name="status"
                 checked={formData.status}
-                //onChange={handleStatusChange}
+                onChange={handleStatusChange}
                 sx={switchStyles}
               />
             }
@@ -365,8 +367,8 @@ const SliderForm = () => {
               //   loading ? <CircularProgress size={20} color="inherit" /> : null
               // }
             >
-              Create Slider
-              {/* {loading ? "Creating..." : "Create Slider"} */}
+             Create Slider
+              {/* {loading ? "Creating..." : "Create Slider"}  */}
             </Button>
           </Box>
         </form>
