@@ -32,14 +32,14 @@ import { AutoFixHigh } from "@mui/icons-material";
 
 import { useDispatch, useSelector } from "react-redux";
 
-//import { createSlider } from "@/slice/sliderSlice";
+import { createSlider } from "@/slice/sliderSlice";
 
 import { runAi } from "@/ai/Ai";
 import ImageUpload from "@/utility/ImageUpload";
-import { uploadImageToCloudinary } from "@/utils/cloudinary";
+//import { uploadImageToCloudinary } from "@/utils/cloudinary";
 
 const SliderForm = () => {
-  //const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
   //const { loading, error } = useSelector((state) => state.sliders);
   
@@ -185,7 +185,7 @@ const SliderForm = () => {
       };
 
       console.log("sliderData ", sliderData);
-      //await dispatch(createSlider(sliderData)).unwrap();
+      await dispatch(createSlider(sliderData)).unwrap();
 
       setLocalSuccess(true);
 
