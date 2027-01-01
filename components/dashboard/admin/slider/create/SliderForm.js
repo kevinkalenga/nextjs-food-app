@@ -36,7 +36,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { runAi } from "@/ai/Ai";
 import ImageUpload from "@/utility/ImageUpload";
-//import { uploadImageToCloudinary } from "@/utils/cloudinary";
+import { uploadImageToCloudinary } from "@/utils/cloudinary";
 
 const SliderForm = () => {
   //const dispatch = useDispatch();
@@ -136,75 +136,75 @@ const SliderForm = () => {
     }
   };
 
-  // const uploadImageToCloudinary = async (imageFile) => {
-  //   const formData = new FormData();
+  const uploadImageToCloudinary = async (imageFile) => {
+    const formData = new FormData();
 
-  //   formData.append("file", imageFile);
+    formData.append("file", imageFile);
 
-  //   formData.append("upload_preset", "ml_default");
+    formData.append("upload_preset", "ml_default");
 
-  //   try {
-  //     const response = await fetch(
-  //       `https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`,
-  //       {
-  //         method: "POST",
-  //         body: formData,
-  //       }
-  //     );
+    try {
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
-  //     if (!response.ok) {
-  //       throw new Error("Failed to upload image");
-  //     }
+      if (!response.ok) {
+        throw new Error("Failed to upload image");
+      }
 
-  //     const data = await response.json();
+      const data = await response.json();
 
-  //     return data?.secure_url;
-  //   } catch (error) {
-  //     console.log("error uploading image", error);
-  //     throw error;
-  //   }
-  // };
+      return data?.secure_url;
+    } catch (error) {
+      console.log("error uploading image", error);
+      throw error;
+    }
+  };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  //   setLocalError("");
-  //   setLocalSuccess("");
+    setLocalError("");
+    setLocalSuccess("");
 
-  //   if (!imageFile) {
-  //     setLocalError("please upload an image");
-  //     return;
-  //   }
+    if (!imageFile) {
+      setLocalError("please upload an image");
+      return;
+    }
 
-  //   try {
-  //     const imageUrl = await uploadImageToCloudinary(imageFile);
+    try {
+      const imageUrl = await uploadImageToCloudinary(imageFile);
 
-  //     const sliderData = {
-  //       ...formData,
-  //       image: imageUrl,
-  //     };
+      const sliderData = {
+        ...formData,
+        image: imageUrl,
+      };
 
-  //     console.log("sliderData ", sliderData);
-  //     await dispatch(createSlider(sliderData)).unwrap();
+      console.log("sliderData ", sliderData);
+      //await dispatch(createSlider(sliderData)).unwrap();
 
-  //     setLocalSuccess(true);
+      setLocalSuccess(true);
 
-  //     setFormData({
-  //       offer: "",
-  //       title: "",
-  //       sub_title: "",
-  //       short_description: "",
-  //       button_link: "",
-  //       status: "true",
-  //     });
+      setFormData({
+        offer: "",
+        title: "",
+        sub_title: "",
+        short_description: "",
+        button_link: "",
+        status: "true",
+      });
 
-  //     setImagePreview("");
+      setImagePreview("");
 
-  //     setImageFile(null);
-  //   } catch (error) {
-  //     setLocalError(error.message || "Failed  to create slider");
-  //   }
-  // };
+      setImageFile(null);
+    } catch (error) {
+      setLocalError(error.message || "Failed  to create slider");
+    }
+  };
 
   return (
     <Box sx={formContainerStyles}>
@@ -227,7 +227,7 @@ const SliderForm = () => {
           </Alert>
         )} 
 
-        <form>
+        <form onSubmit={handleSubmit}>
           <ImageUpload
             imagePreview={imagePreview}
             setImagePreview={setImagePreview}
@@ -346,7 +346,7 @@ const SliderForm = () => {
             control={
               <Switch
                 name="status"
-                checked={formData.status}
+                checked={formData.status === true || formData.status === "true"}
                 onChange={handleStatusChange}
                 sx={switchStyles}
               />
