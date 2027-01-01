@@ -1,3 +1,5 @@
+"use client";
+
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import "./globals.css";
@@ -6,6 +8,8 @@ import "react-toastify/dist/ReactToastify.css";
 import Nav from "@/components/nav/Nav"
 import TopNav from "@/components/nav/topnav/TopNav"
 import Providers from "./providers";
+import { Provider } from "react-redux";
+import { store } from "./store";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,10 +21,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Food Delivery App",
-  description: "Food delivery application",
-};
+// export const metadata = {
+//   title: "Food Delivery App",
+//   description: "Food delivery application",
+// };
 
 export default function RootLayout({ children }) {
   return (
@@ -28,23 +32,25 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-    
-      <body>
-       <Providers>
-        <ToastContainer 
-          position="top-right"
-          autoClose={3000}
-          theme="colored"
-        />
-        <AppRouterCacheProvider>
-          
-          <TopNav />
-          <Nav />
-          {children}
-        </AppRouterCacheProvider>
-       </Providers>
-      </body>
-    
+      <Provider store={store}>
+         <body>
+         
+            <Providers>
+              <ToastContainer 
+                position="top-right"
+                autoClose={3000}
+                theme="colored"
+              />
+              <AppRouterCacheProvider>
+                
+                <TopNav />
+                <Nav />
+                {children}
+              </AppRouterCacheProvider>
+            </Providers>
+         
+        </body>
+      </Provider>
     </html>
   );
 }

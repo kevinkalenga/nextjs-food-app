@@ -41,7 +41,7 @@ import ImageUpload from "@/utility/ImageUpload";
 const SliderForm = () => {
   const dispatch = useDispatch();
 
-  //const { loading, error } = useSelector((state) => state.sliders);
+  const { loading, error } = useSelector((state) => state.sliders);
   
   //The values that we want to the server side and check the model
   const [formData, setFormData] = useState({
@@ -126,7 +126,6 @@ const SliderForm = () => {
 
       setFormData((prev) => ({ ...prev, [field]: aiResponse }));
     } catch (error) {
-      alert(error);
       console.error("AI generation error:", error);
       setLocalError(
         `Failed to generate ${field}. ${error.message || "Please try again."}`
@@ -195,7 +194,7 @@ const SliderForm = () => {
         sub_title: "",
         short_description: "",
         button_link: "",
-        status: "true",
+        status: true,
       });
 
       setImagePreview("");
@@ -214,10 +213,10 @@ const SliderForm = () => {
         </Typography>
 
         {(localError 
-        //|| error
+        || error
       ) && (
           <Alert severity="error" sx={alertStyles}>
-            localError || error
+             {localError || error}
           </Alert>
         )}
 
@@ -227,7 +226,7 @@ const SliderForm = () => {
           </Alert>
         )} 
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <ImageUpload
             imagePreview={imagePreview}
             setImagePreview={setImagePreview}
@@ -363,12 +362,12 @@ const SliderForm = () => {
               disabled={isGenerating}
               size={isSmallScreen ? "medium" : "large"}
               sx={submitButtonStyles}
-              //  startIcon={
-              //    loading ? <CircularProgress size={20} color="inherit" /> : null
-              //  }
+               startIcon={
+                 loading ? <CircularProgress size={20} color="inherit" /> : null
+               }
             >
-             Create Slider
-              {/* {loading ? "Creating..." : "Create Slider"}  */}
+            
+              {loading ? "Creating..." : "Create Slider"} 
             </Button>
           </Box>
         </form>
