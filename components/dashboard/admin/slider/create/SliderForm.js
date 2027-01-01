@@ -35,7 +35,7 @@ import { useDispatch, useSelector } from "react-redux";
 //import { createSlider } from "@/slice/sliderSlice";
 
 import { runAi } from "@/ai/Ai";
-//import ImageUpload from "@/utility/ImageUpload";
+import ImageUpload from "@/utility/ImageUpload";
 //import { uploadImageToCloudinary } from "@/utils/cloudinary";
 
 const SliderForm = () => {
@@ -228,11 +228,11 @@ const SliderForm = () => {
         )} 
 
         <form>
-          {/* <ImageUpload
+          <ImageUpload
             imagePreview={imagePreview}
             setImagePreview={setImagePreview}
             setImageFile={setImageFile}
-          /> */}
+          />
 
           <TextField
             fullWidth
